@@ -1,0 +1,62 @@
+# Configuración para GitHub Pages
+title: "Remoción de Fe²⁺ con Pirolusita"
+description: "Dashboard interactivo de investigación sobre tratamiento de aguas subterráneas"
+baseurl: ""
+url: "https://tu-usuario.github.io"
+
+# Información del autor
+author:
+  name: "Vladimir Miguel Paco Capusiri"
+  email: "vpaco@uto.edu.bo"
+  institution: "Universidad Técnica de Oruro"
+
+# Configuración de Jekyll
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+
+# Plugins de GitHub Pages
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# SEO
+lang: es
+locale: es_BO
+
+# Social
+social:
+  name: "Vladimir Miguel Paco Capusiri"
+  links:
+    - "https://github.com/tu-usuario"
+    - "https://linkedin.com/in/tu-perfil"
+
+# Configuración de tema
+theme: minima
+
+# Excluir archivos del build
+exclude:
+  - README.md
+  - LICENSE
+  - .gitignore
+  - node_modules
+  - package.json
+  - package-lock.json
+
+# Incluir archivos específicos
+include:
+  - _redirects
+
+# Configuración de colecciones
+collections:
+  data:
+    output: false
+
+# Configuración por defecto
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"
+      author: "Vladimir Miguel Paco Capusiri"

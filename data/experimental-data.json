@@ -1,0 +1,92 @@
+{
+  "projectInfo": {
+    "title": "Remoción de Fe²⁺ con Pirolusita",
+    "author": "Vladimir Miguel Paco Capusiri",
+    "institution": "Universidad Técnica de Oruro",
+    "version": "2.0"
+  },
+  "waterCharacterization": {
+    "initial": {
+      "parameters": [
+        { "name": "Fe²⁺", "value": 4.35, "unit": "mg/L", "normLimit": 0.3, "exceeds": true },
+        { "name": "pH", "value": 7.1, "unit": "", "normMin": 6.5, "normMax": 9.0, "withinNorm": true },
+        { "name": "Turbidez", "value": 17.4, "unit": "NTU", "normLimit": 5, "exceeds": true },
+        { "name": "Sulfatos", "value": 480, "unit": "mg/L", "normLimit": 400, "exceeds": true },
+        { "name": "SDT", "value": 888, "unit": "mg/L", "normLimit": 1000, "withinNorm": true },
+        { "name": "Cloruros", "value": 83.6, "unit": "mg/L", "normLimit": 250, "withinNorm": true },
+        { "name": "Calcio", "value": 54.55, "unit": "mg/L", "normLimit": 200, "withinNorm": true },
+        { "name": "Conductividad", "value": 915, "unit": "μS/cm", "normLimit": 1500, "withinNorm": true }
+      ]
+    },
+    "final": {
+      "parameters": [
+        { "name": "Fe²⁺", "value": 0.804, "unit": "mg/L", "reduction": 81.5 },
+        { "name": "pH", "value": 6.8, "unit": "", "change": -0.3 },
+        { "name": "Turbidez", "value": 42, "unit": "NTU", "change": 141 }
+      ]
+    }
+  },
+  "optimization": {
+    "optimalConditions": {
+      "pH": 6.15,
+      "particleSize": 3.0,
+      "contactTime": 49.7
+    },
+    "modelEquation": "Conc Fe²⁺ = 0.90 + 0.40A + 0.294B - 0.361C + 0.206AC - 0.334BC + 1.16A² + 0.194B² + 0.395C²",
+    "statistics": {
+      "rSquared": 0.9231,
+      "fValue": 23.69,
+      "pValue": "< 0.0001"
+    }
+  },
+  "kinetics": {
+    "timePoints": [0, 5, 10, 15, 20, 25, 30, 40, 50, 60],
+    "concentrations": [4.35, 4.079, 3.803, 3.519, 3.227, 2.932, 2.637, 2.039, 1.441, 0.842],
+    "adsorptionCapacities": [0, 8.01, 16.18, 24.60, 33.22, 41.95, 50.67, 68.37, 86.06, 103.78],
+    "pseudoSecondOrder": {
+      "k2": 1.028e-6,
+      "qe": 119.61,
+      "rSquared": 0.9206
+    }
+  },
+  "isotherms": {
+    "experimentalData": [
+      { "Ce": 0.122, "qe": 11.18 },
+      { "Ce": 0.198, "qe": 23.72 },
+      { "Ce": 0.245, "qe": 37.13 },
+      { "Ce": 0.403, "qe": 47.25 },
+      { "Ce": 0.527, "qe": 73.16 },
+      { "Ce": 0.782, "qe": 95.20 },
+      { "Ce": 0.957, "qe": 119.61 },
+      { "Ce": 1.240, "qe": 140.82 },
+      { "Ce": 1.894, "qe": 180.65 },
+      { "Ce": 3.123, "qe": 203.46 }
+    ],
+    "freundlich": {
+      "Kf": 105.26,
+      "n": 1.125,
+      "rSquared": 0.9494
+    }
+  },
+  "columnDesign": {
+    "dimensions": {
+      "diameter": 0.1,
+      "totalHeight": 0.56,
+      "bedHeight": 0.465,
+      "mass": 476.1
+    },
+    "operational": {
+      "flowRate": 15,
+      "breakthroughTime": 2.048,
+      "usefulCapacity": 62.73
+    }
+  },
+  "costComparison": {
+    "methods": [
+      { "name": "Pirolusita", "cost": 100, "color": "#57c5b6" },
+      { "name": "Aireación", "cost": 150, "color": "#ff6b35" },
+      { "name": "Intercambio iónico", "cost": 300, "color": "#00a86b" },
+      { "name": "Oxidación química", "cost": 250, "color": "#1a5f7a" }
+    ]
+  }
+}

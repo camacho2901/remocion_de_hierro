@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remoción de Fe²⁺ con Pirolusita | Dashboard Interactivo</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Dashboard interactivo de investigación sobre remoción de hierro (Fe²⁺) en aguas subterráneas mediante adsorción catalítica con pirolusita. Proyecto de grado UTO.">
+    <meta name="keywords" content="hierro, Fe²⁺, pirolusita, adsorción, tratamiento de aguas, ingeniería química, Oruro, Bolivia">
+    <meta name="author" content="Vladimir Miguel Paco Capusiri">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Remoción de Fe²⁺ con Pirolusita | Dashboard Interactivo">
+    <meta property="og:description" content="Investigación completa sobre tratamiento de aguas con hierro en la comunidad Aco Aco, Oruro.">
+    <meta property="og:type" content="website">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Floating Navigation Dots -->
+    <div class="floating-nav">
+        <div class="nav-dot active" data-target="hero" title="Inicio"></div>
+        <div class="nav-dot" data-target="problema" title="Problemática"></div>
+        <div class="nav-dot" data-target="caracterizacion" title="Caracterización"></div>
+        <div class="nav-dot" data-target="optimizacion" title="Optimización"></div>
+        <div class="nav-dot" data-target="modelado" title="Modelado"></div>
+        <div class="nav-dot" data-target="columna" title="Columna"></div>
+        <div class="nav-dot" data-target="economico" title="Análisis"></div>
+        <div class="nav-dot" data-target="roadmap" title="Roadmap"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-water me-2"></i> Remoción de Fe²⁺
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#problema">Problemática</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#caracterizacion">Caracterización</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#optimizacion">Optimización</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#modelado">Modelado</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#columna">Columna</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#economico">Análisis</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#roadmap">Roadmap</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <i class="fas fa-flask fa-4x"></i>
+            </div>
+            <h1 class="splash-title">Remoción de Fe²⁺ con Pirolusita</h1>
+            <h2 class="splash-subtitle">Adsorción Catalítica en Aguas Subterráneas</h2>
+            <div class="splash-author">
+                <p><strong>Vladimir Miguel Paco Capusiri</strong></p>
+                <p>Universidad Técnica de Oruro</p>
+                <p>Facultad de Ingeniería Química</p>
+            </div>
+            <button class="btn-start-presentation" onclick="startPresentation()">
+                <i class="fas fa-play me-2"></i>
+                Iniciar Presentación
+            </button>
+            <div class="splash-stats">
+                <div class="stat-item">
+                    <span class="stat-number">81.5%</span>
+                    <span class="stat-label">Eficiencia</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Módulos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">18</span>
+                    <span class="stat-label">Experimentos</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="main-dashboard" class="main-dashboard safe-container" style="display: none;">
+    
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="container content-wrapper">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <h1 class="display-4 mb-4">
+                        Remoción de <span class="text-warning">Hierro (Fe²⁺)</span> 
+                        en Aguas Subterráneas
+                    </h1>
+                    <p class="lead mb-4">
+                        Mediante adsorción catalítica con pirolusita (MnO₂) en la comunidad Aco Aco, Oruro - Bolivia
+                    </p>
+                    <div class="author-info mb-4">
+                        <p class="mb-1"><strong>Autor:</strong> Vladimir Miguel Paco Capusiri</p>
+                        <p class="mb-0"><strong>Universidad Técnica de Oruro</strong> - Facultad de Ingeniería Química</p>
+                    </div>
+                    
+                    <!-- KPI Cards -->
+                    <div class="row mt-5">
+                        <div class="col-md-3 mb-3">
+                            <div class="kpi-card">
+                                <div class="kpi-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="kpi-value">81.5%</div>
+                                <div class="kpi-label">Eficiencia</div>
+                                <div class="kpi-description">Remoción de Fe²⁺</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="kpi-card">
+                                <div class="kpi-icon">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <div class="kpi-value">4.35 → 0.804</div>
+                                <div class="kpi-label">mg/L Fe²⁺</div>
+                                <div class="kpi-description">Concentración final</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="kpi-card kpi-warning">
+                                <div class="kpi-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="kpi-value">NO</div>
+                                <div class="kpi-label">Cumple NB 512</div>
+                                <div class="kpi-description">Límite: 0.3 mg/L</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="kpi-card">
+                                <div class="kpi-icon">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div class="kpi-value">pH 6.15</div>
+                                <div class="kpi-label">Óptimo</div>
+                                <div class="kpi-description">3mm | 49.7min</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-left">
+                    <div class="glass-card">
+                        <h5 class="mb-3"><i class="fas fa-map-marker-alt me-2"></i> Ubicación del Estudio</h5>
+                        <div class="location-info">
+                            <p><strong>Comunidad:</strong> Aco Aco</p>
+                            <p><strong>Departamento:</strong> Oruro, Bolivia</p>
+                            <p><strong>Coordenadas:</strong> 18°12'43.5"S 66°55'16.8"W</p>
+                            <p><strong>Altitud:</strong> ~3,700 msnm</p>
+                            <p><strong>Población:</strong> ~500 habitantes</p>
+                        </div>
+                        <div id="mini-map" class="mini-map"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problemática Section -->
+    <section id="problema" class="module-section">
+        <div class="container content-wrapper">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-exclamation-circle me-3"></i>
+                Problemática Geo-Referenciada
+            </h2>
+            <div class="uniform-grid cols-2">
+                <div class="uniform-card" data-aos="fade-right">
+                    <div class="uniform-card-header">
+                        <h4 class="uniform-card-title"><i class="fas fa-exclamation-circle me-2"></i>Contexto del Problema</h4>
+                    </div>
+                    <div class="uniform-card-content">
+                        <p class="mb-4">
+                            La comunidad Aco Aco enfrenta contaminación natural de hierro en sus aguas subterráneas, 
+                            afectando la calidad del recurso hídrico para consumo humano y agrícola.
+                        </p>
+                        
+                        <div class="problem-stats">
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h6>Población Afectada</h6>
+                                    <p>~500 habitantes</p>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h6>Uso Principal</h6>
+                                    <p>Riego agrícola y consumo</p>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h6>Normativa Aplicable</h6>
+                                    <p>NB 512 (0.3 mg/L Fe²⁺)</p>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-industry"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h6>Actividad Minera</h6>
+                                    <p>Impacto histórico en la zona</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="uniform-card" data-aos="fade-left">
+                    <div class="uniform-card-header">
+                        <h4 class="uniform-card-title"><i class="fas fa-lightbulb me-2"></i>Justificación del Proyecto</h4>
+                    </div>
+                    <div class="uniform-card-content">
+                        
+                        <div class="justification-grid">
+                            <div class="justification-item">
+                                <div class="justification-icon social">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="justification-content">
+                                    <h6>Social</h6>
+                                    <p>Mejora la calidad de vida de la comunidad proporcionando agua segura para consumo y agricultura.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="justification-item">
+                                <div class="justification-icon environmental">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <div class="justification-content">
+                                    <h6>Ambiental</h6>
+                                    <p>Utiliza material natural (pirolusita) sin generar residuos tóxicos ni requerir productos químicos.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="justification-item">
+                                <div class="justification-icon academic">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="justification-content">
+                                    <h6>Académica</h6>
+                                    <p>Aplica metodologías avanzadas de optimización y modelado en ingeniería química.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="justification-item">
+                                <div class="justification-icon technological">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div class="justification-content">
+                                    <h6>Tecnológica</h6>
+                                    <p>Desarrolla tecnología apropiada, de bajo costo y fácil mantenimiento para comunidades rurales.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Caracterización Section -->
+    <section id="caracterizacion" class="module-section">
+        <div class="container content-wrapper">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-vial me-3"></i>
+                Caracterización del Agua
+            </h2>
+            
+            <div class="uniform-grid cols-2">
+                <div class="uniform-card" data-aos="fade-right">
+                    <div class="uniform-card-header">
+                        <h4 class="uniform-card-title"><i class="fas fa-vial me-2"></i>Parámetros Fisicoquímicos</h4>
+                    </div>
+                    <div class="uniform-card-content">
+                        <div role="img" aria-label="Gráfico radar de parámetros fisicoquímicos del agua">
+                            <div id="radar-chart" class="chart-container"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="uniform-card" data-aos="fade-left">
+                    <div class="uniform-card-header">
+                        <h4 class="uniform-card-title"><i class="fas fa-chart-pie me-2"></i>Cumplimiento Normativo</h4>
+                    </div>
+                    <div class="uniform-card-content">
+                        <div role="img" aria-label="Gráfico de cumplimiento normativo NB 512">
+                            <div id="compliance-chart" class="chart-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="uniform-grid cols-3">
+                <div class="uniform-card" data-aos="fade-up">
+                    <div class="uniform-card-header">
+                        <h5 class="uniform-card-title"><i class="fas fa-flask me-2"></i>Metodología</h5>
+                    </div>
+                    <div class="uniform-card-content">
+                        <ul class="methodology-list">
+                            <li>Diseño Central Compuesto (DCC)</li>
+                            <li>3 variables independientes</li>
+                            <li>18 pruebas experimentales</li>
+                            <li>Análisis con Design Expert 13</li>
+                            <li>Validación externa LIMASOL</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="uniform-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="uniform-card-header">
+                        <h5 class="uniform-card-title"><i class="fas fa-microscope me-2"></i>Análisis Realizados</h5>
+                    </div>
+                    <div class="uniform-card-content">
+                        <div class="analysis-grid">
+                            <div class="analysis-item">
+                                <span class="analysis-param">Fe²⁺</span>
+                                <span class="analysis-method">Espectrofotometría</span>
+                            </div>
+                            <div class="analysis-item">
+                                <span class="analysis-param">pH</span>
+                                <span class="analysis-method">Potenciometría</span>
+                            </div>
+                            <div class="analysis-item">
+                                <span class="analysis-param">Turbidez</span>
+                                <span class="analysis-method">Nefelometría</span>
+                            </div>
+                            <div class="analysis-item">
+                                <span class="analysis-param">SDT</span>
+                                <span class="analysis-method">Gravimetría</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="uniform-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="uniform-card-header">
+                        <h5 class="uniform-card-title"><i class="fas fa-check-circle me-2"></i>Validación</h5>
+                    </div>
+                    <div class="uniform-card-content">
+                        <div class="validation-info">
+                            <p><strong>Laboratorio:</strong> LIMASOL</p>
+                            <p><strong>Fe²⁺ teórico:</strong> 0.804 mg/L</p>
+                            <p><strong>Fe²⁺ experimental:</strong> 0.858 mg/L</p>
+                            <p><strong>Error:</strong> 3.7%</p>
+                            <div class="validation-status success">
+                                <i class="fas fa-check"></i> Validado
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Optimización Section -->
+    <section id="optimizacion" class="module-section">
+        <div class="container content-wrapper">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-chart-area me-3"></i>
+                Optimización del Proceso
+            </h2>
+            
+            <div class="uniform-grid cols-2">
+                <div class="uniform-card" data-aos="fade-right">
+                    <div class="uniform-card-header">
+                        <h4 class="uniform-card-title"><i class="fas fa-chart-area me-2"></i>Superficie de Respuesta 3D</h4>
+                    </div>
+                    <div class="uniform-card-content">
+                        <div role="img" aria-label="Superficie de respuesta 3D para optimización del proceso">
+                            <div id="3d-surface" class="chart-container-3d"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="uniform-card" data-aos="fade-left">
+                    <div class="uniform-card-header">
+                        <h4 class="uniform-card-title"><i class="fas fa-sliders-h me-2"></i>Condiciones Óptimas</h4>
+                    </div>
+                    <div class="uniform-card-content">
+                        
+                        <div class="optimal-conditions">
+                            <div class="condition-card">
+                                <div class="condition-icon">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <div class="condition-content">
+                                    <h3>6.15</h3>
+                                    <p>pH óptimo</p>
+                                    <small>Rango: 5.0 - 8.0</small>
+                                </div>
+                            </div>
+                            
+                            <div class="condition-card">
+                                <div class="condition-icon">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                                <div class="condition-content">
+                                    <h3>3.0 mm</h3>
+                                    <p>Tamaño partícula</p>
+                                    <small>Rango: 2.0 - 4.0 mm</small>
+                                </div>
+                            </div>
+                            
+                            <div class="condition-card">
+                                <div class="condition-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="condition-content">
+                                    <h3>49.7 min</h3>
+                                    <p>Tiempo contacto</p>
+                                    <small>Rango: 30 - 60 min</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="model-equation">
+                            <h5>Modelo Matemático</h5>
+                            <div class="equation-box">
+                                <small>
+                                    Conc Fe²⁺ = 0.90 + 0.40A + 0.294B - 0.361C + 0.206AC - 0.334BC + 1.16A² + 0.194B² + 0.395C²
+                                </small>
+                            </div>
+                            <div class="model-stats">
+                                <div class="stat">
+                                    <span class="stat-label">R² ajustado:</span>
+                                    <span class="stat-value">0.9231</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">F-value:</span>
+                                    <span class="stat-value">23.69</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">p-value:</span>
+                                    <span class="stat-value">< 0.0001</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modelado Section -->
+    <section id="modelado" class="module-section">
+        <div class="container content-wrapper">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-project-diagram me-3"></i>
+                Modelado Cinético y de Equilibrio
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="glass-card h-100">
+                        <h4 class="mb-4">Cinética de Adsorción</h4>
+                        <div role="img" aria-label="Gráfico de cinética de adsorción con modelo pseudo-segundo orden">
+                            <div id="kinetic-chart" class="chart-container"></div>
+                        </div>
+                        
+                        <div class="model-comparison">
+                            <div class="model-item">
+                                <h6>Pseudo-Primer Orden</h6>
+                                <p>R² = 0.7523</p>
+                            </div>
+                            <div class="model-item best">
+                                <h6>Pseudo-Segundo Orden</h6>
+                                <p>R² = 0.9206</p>
+                                <span class="badge">Mejor ajuste</span>
+                            </div>
+                        </div>
+                        
+                        <div class="kinetic-parameters">
+                            <h6>Parámetros Cinéticos</h6>
+                            <p><strong>k₂:</strong> 1.028×10⁻⁶ min⁻¹(mg/g)⁻¹</p>
+                            <p><strong>qₑ:</strong> 119.61 mg/g</p>
+                            <p><strong>Mecanismo:</strong> Quimisorción controlante</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="glass-card h-100">
+                        <h4 class="mb-4">Isotermas de Equilibrio</h4>
+                        <div role="img" aria-label="Isotermas de equilibrio con modelo de Freundlich">
+                            <div id="isotherm-chart" class="chart-container"></div>
+                        </div>
+                        
+                        <div class="model-comparison">
+                            <div class="model-item">
+                                <h6>Langmuir</h6>
+                                <p>R² = 0.6306</p>
+                            </div>
+                            <div class="model-item best">
+                                <h6>Freundlich</h6>
+                                <p>R² = 0.9494</p>
+                                <span class="badge">Mejor ajuste</span>
+                            </div>
+                        </div>
+                        
+                        <div class="isotherm-parameters">
+                            <h6>Parámetros de Freundlich</h6>
+                            <p><strong>Kf:</strong> 105.26 (mg/g)(L/mg)^(1/n)</p>
+                            <p><strong>n:</strong> 1.125</p>
+                            <p><strong>1/n:</strong> 0.889 (adsorción favorable)</p>
+                            <p><strong>Interpretación:</strong> Superficie heterogénea, adsorción multicapa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Columna Section -->
+    <section id="columna" class="module-section">
+        <div class="container content-wrapper">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-industry me-3"></i>
+                Diseño de Columna de Lecho Fijo
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="glass-card h-100">
+                        <h4 class="mb-4">Dimensionamiento</h4>
+                        
+                        <div class="column-visual">
+                            <div class="column-3d">
+                                <div class="column-body">
+                                    <div class="column-section bed">
+                                        <span class="section-label">Lecho: 46.5 cm</span>
+                                    </div>
+                                    <div class="column-section freeboard">
+                                        <span class="section-label">Espacio libre: 9.5 cm</span>
+                                    </div>
+                                </div>
+                                <div class="column-dimensions">
+                                    <span class="dimension-label">Ø 10 cm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="design-parameters">
+                            <div class="parameter-grid">
+                                <div class="parameter-item">
+                                    <div class="parameter-icon">
+                                        <i class="fas fa-ruler"></i>
+                                    </div>
+                                    <div class="parameter-content">
+                                        <h6>Diámetro interno</h6>
+                                        <p>10 cm</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="parameter-item">
+                                    <div class="parameter-icon">
+                                        <i class="fas fa-arrows-alt-v"></i>
+                                    </div>
+                                    <div class="parameter-content">
+                                        <h6>Altura total</h6>
+                                        <p>56 cm</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="parameter-item">
+                                    <div class="parameter-icon">
+                                        <i class="fas fa-weight"></i>
+                                    </div>
+                                    <div class="parameter-content">
+                                        <h6>Masa adsorbente</h6>
+                                        <p>476.10 g</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="parameter-item">
+                                    <div class="parameter-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="parameter-content">
+                                        <h6>Tiempo ruptura</h6>
+                                        <p>2.05 h</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="glass-card h-100">
+                        <h4 class="mb-4">Parámetros Operacionales</h4>
+                        
+                        <div class="operational-grid">
+                            <div class="operational-item">
+                                <div class="operational-icon">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="operational-content">
+                                    <h6>Caudal de operación</h6>
+                                    <p>15 mL/s (0.9 L/min)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="operational-item">
+                                <div class="operational-icon">
+                                    <i class="fas fa-thermometer-half"></i>
+                                </div>
+                                <div class="operational-content">
+                                    <h6>Temperatura</h6>
+                                    <p>12°C (ambiente)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="operational-item">
+                                <div class="operational-icon">
+                                    <i class="fas fa-compress-arrows-alt"></i>
+                                </div>
+                                <div class="operational-content">
+                                    <h6>Densidad aparente</h6>
+                                    <p>0.552 g/mL</p>
+                                </div>
+                            </div>
+                            
+                            <div class="operational-item">
+                                <div class="operational-icon">
+                                    <i class="fas fa-expand-arrows-alt"></i>
+                                </div>
+                                <div class="operational-content">
+                                    <h6>Porosidad</h6>
+                                    <p>0.45</p>
+                                </div>
+                            </div>
+                            
+                            <div class="operational-item">
+                                <div class="operational-icon">
+                                    <i class="fas fa-battery-three-quarters"></i>
+                                </div>
+                                <div class="operational-content">
+                                    <h6>Capacidad útil</h6>
+                                    <p>62.73 mg Fe²⁺/g</p>
+                                </div>
+                            </div>
+                            
+                            <div class="operational-item">
+                                <div class="operational-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="operational-content">
+                                    <h6>Punto de ruptura</h6>
+                                    <p>C/C₀ = 0.1</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h5 class="mt-4">Curva de Ruptura Teórica</h5>
+                        <div id="breakthrough-chart" class="chart-container-small"></div>
+                        
+                        <div class="design-equations">
+                            <h6>Ecuaciones de Diseño</h6>
+                            <div class="equation-list">
+                                <p><strong>Masa adsorbente:</strong> m = Q(C₀ - Cᵦ)tᵦ / qᵤₜᵢₗ</p>
+                                <p><strong>Volumen lecho:</strong> V = m / ρₐₚ</p>
+                                <p><strong>Altura lecho:</strong> H = V / Aₜ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Económico Section -->
+    <section id="economico" class="module-section">
+        <div class="container content-wrapper">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-chart-pie me-3"></i>
+                Análisis Económico y Ambiental
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-4" data-aos="fade-right">
+                    <div class="glass-card h-100">
+                        <h4 class="mb-4">Sostenibilidad Ambiental</h4>
+                        
+                        <div class="sustainability-icon">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        
+                        <div class="sustainability-benefits">
+                            <div class="benefit-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>No genera lodos tóxicos</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Bajo consumo energético</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Material natural (pirolusita)</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Sin productos químicos</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Tecnología apropiada</span>
+                            </div>
+                        </div>
+                        
+                        <div class="environmental-score">
+                            <h6>Puntuación Ambiental</h6>
+                            <div class="score-bar">
+                                <div class="score-fill" style="width: 85%"></div>
+                            </div>
+                            <p>85/100 - Muy Sostenible</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up">
+                    <div class="glass-card h-100">
+                        <h4 class="mb-4">Comparativa de Costos</h4>
+                        <div id="cost-chart" class="chart-container"></div>
+                        
+                        <div class="cost-breakdown">
+                            <h6>Desglose de Costos ($/m³)</h6>
+                            <div class="cost-item">
+                                <span class="cost-method">Pirolusita</span>
+                                <span class="cost-value">$100</span>
+                            </div>
+                            <div class="cost-item">
+                                <span class="cost-method">Aireación</span>
+                                <span class="cost-value">$150</span>
+                            </div>
+                            <div class="cost-item">
+                                <span class="cost-method">Intercambio iónico</span>
+                                <span class="cost-value">$300</span>
+                            </div>
+                            <div class="cost-item">
+                                <span class="cost-method">Oxidación química</span>
+                                <span class="cost-value">$250</span>
+                            </div>
+                        </div>
+                        
+                        <div class="savings-highlight">
+                            <h6>Ahorro Estimado</h6>
+                            <div class="savings-percentage">50-70%</div>
+                            <p>vs métodos tradicionales</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-left">
+                    <div class="glass-card h-100">
+                        <h4 class="mb-4">Ventajas Competitivas</h4>
+                        
+                        <div class="advantages-grid">
+                            <div class="advantage-item">
+                                <div class="advantage-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="advantage-content">
+                                    <h6>Bajo consumo energético</h6>
+                                    <p>No requiere aireación forzada</p>
+                                </div>
+                            </div>
+                            
+                            <div class="advantage-item">
+                                <div class="advantage-icon">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div class="advantage-content">
+                                    <h6>Mantenimiento simple</h6>
+                                    <p>Operación por gravedad</p>
+                                </div>
+                            </div>
+                            
+                            <div class="advantage-item">
+                                <div class="advantage-icon">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <div class="advantage-content">
+                                    <h6>Costo reducido</h6>
+                                    <p>Material local disponible</p>
+                                </div>
+                            </div>
+                            
+                            <div class="advantage-item">
+                                <div class="advantage-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="advantage-content">
+                                    <h6>Apropiado para comunidades</h6>
+                                    <p>Tecnología escalable</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="limitation-alert">
+                            <div class="alert-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h6>Limitación Principal</h6>
+                                <p>Requiere tratamiento complementario para cumplir NB 512</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="module-section">
+        <div class="container content-wrapper">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-road me-3"></i>
+                Hoja de Ruta y Recomendaciones
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <div class="glass-card">
+                        <h4 class="mb-4">Fases de Desarrollo Futuro</h4>
+                        
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker phase1"></div>
+                                <div class="timeline-content">
+                                    <h5>FASE 1: Validación en Columna Piloto</h5>
+                                    <div class="timeline-meta">
+                                        <span class="duration">3 meses</span>
+                                        <span class="budget">$2,500</span>
+                                    </div>
+                                    <ul>
+                                        <li>Construcción y operación de columna a escala laboratorio</li>
+                                        <li>Obtención de curva de ruptura experimental</li>
+                                        <li>Validación de parámetros de diseño</li>
+                                        <li>Optimización de condiciones operacionales</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-marker phase2"></div>
+                                <div class="timeline-content">
+                                    <h5>FASE 2: Tratamiento Complementario</h5>
+                                    <div class="timeline-meta">
+                                        <span class="duration">4 meses</span>
+                                        <span class="budget">$3,000</span>
+                                    </div>
+                                    <ul>
+                                        <li>Integración con filtración granular (arena/antracita)</li>
+                                        <li>Estudio de aireación para oxidación adicional</li>
+                                        <li>Evaluación de sistemas híbridos</li>
+                                        <li>Reducción de turbidez residual</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-marker phase3"></div>
+                                <div class="timeline-content">
+                                    <h5>FASE 3: Análisis de Ciclo de Vida</h5>
+                                    <div class="timeline-meta">
+                                        <span class="duration">2 meses</span>
+                                        <span class="budget">$1,500</span>
+                                    </div>
+                                    <ul>
+                                        <li>Evaluación ambiental completa (LCA)</li>
+                                        <li>Análisis técnico-económico detallado</li>
+                                        <li>Estudio de regeneración del adsorbente</li>
+                                        <li>Evaluación de vida útil</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-marker phase4"></div>
+                                <div class="timeline-content">
+                                    <h5>FASE 4: Implementación Piloto</h5>
+                                    <div class="timeline-meta">
+                                        <span class="duration">6 meses</span>
+                                        <span class="budget">$8,000</span>
+                                    </div>
+                                    <ul>
+                                        <li>Diseño de sistema integrado para Aco Aco</li>
+                                        <li>Construcción de planta piloto</li>
+                                        <li>Capacitación comunitaria</li>
+                                        <li>Monitoreo y evaluación continua</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-left">
+                    <div class="glass-card h-100">
+                        <h4 class="mb-4">Prioridades de Investigación</h4>
+                        
+                        <div class="priority-list">
+                            <div class="priority-item priority-5">
+                                <div class="priority-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="priority-content">
+                                    <h6>Tratamiento en serie</h6>
+                                    <p>Pirolusita + filtración granular</p>
+                                </div>
+                            </div>
+                            
+                            <div class="priority-item priority-4">
+                                <div class="priority-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <div class="priority-content">
+                                    <h6>Regeneración del lecho</h6>
+                                    <p>Métodos ácidos/oxidantes</p>
+                                </div>
+                            </div>
+                            
+                            <div class="priority-item priority-3">
+                                <div class="priority-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <div class="priority-content">
+                                    <h6>Iones competidores</h6>
+                                    <p>Efecto de Mn, As, Ca, Mg</p>
+                                </div>
+                            </div>
+                            
+                            <div class="priority-item priority-2">
+                                <div class="priority-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <div class="priority-content">
+                                    <h6>Escalabilidad</h6>
+                                    <p>Diseño para diferentes caudales</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h5 class="mt-4">Riesgos Identificados</h5>
+                        <div class="risk-list">
+                            <div class="risk-item risk-high">
+                                <div class="risk-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="risk-content">
+                                    <h6>Técnico</h6>
+                                    <p>No alcanza norma sin tratamiento adicional</p>
+                                </div>
+                            </div>
+                            
+                            <div class="risk-item risk-medium">
+                                <div class="risk-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="risk-content">
+                                    <h6>Operativo</h6>
+                                    <p>Aumento de turbidez en agua tratada</p>
+                                </div>
+                            </div>
+                            
+                            <div class="risk-item risk-low">
+                                <div class="risk-icon">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <div class="risk-content">
+                                    <h6>Económico</h6>
+                                    <p>Costos de regeneración no evaluados</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    </div> <!-- End Main Dashboard -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-water me-2"></i> Proyecto de Investigación</h5>
+                    <p class="mb-2">Universidad Técnica de Oruro</p>
+                    <p class="mb-2">Facultad de Ingeniería Química e Ingeniería de Alimentos</p>
+                    <p class="mb-0">Autor: Vladimir Miguel Paco Capusiri | Diciembre 2025</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Dashboard Interactivo</h5>
+                    <p class="mb-3">Tecnologías: Bootstrap 5, Plotly.js, AOS Animation</p>
+                    <div class="footer-buttons">
+                        <button class="btn btn-outline-light btn-sm me-2" onclick="window.print()">
+                            <i class="fas fa-print me-1"></i> Imprimir
+                        </button>
+                        <button class="btn btn-outline-light btn-sm me-2" onclick="downloadData()">
+                            <i class="fas fa-download me-1"></i> Descargar Datos
+                        </button>
+                        <button class="btn btn-outline-light btn-sm" onclick="showSplashScreen()">
+                            <i class="fas fa-home me-1"></i> Inicio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="force-visibility.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/presentation.js"></script>
+    <script src="debug-sections.js"></script>
+</body>
+</html>

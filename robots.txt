@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://tu-usuario.github.io/fe2-dashboard/sitemap.xml
+
+# Disallow specific paths
+Disallow: /assets/temp/
+Disallow: /.git/
+Disallow: /node_modules/
+
+# Allow important resources
+Allow: /styles/
+Allow: /scripts/
+Allow: /data/
+Allow: /assets/
